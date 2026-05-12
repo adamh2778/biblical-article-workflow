@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biblical Article Workflow · My Bible Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <template id="__bundler_thumbnail" data-bg-color="#efece1">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="800" fill="#efece1"/>
+      <g transform="translate(600 320)">
+        <path d="M-60 -100 L60 -84 V0 C60 60 0 110 0 130 C0 110 -60 60 -60 0 Z"
+              fill="#5b6638" stroke="#3f4825" stroke-width="2"/>
+        <rect x="-4" y="-60" width="8" height="100" fill="#efece1"/>
+        <rect x="-26" y="-32" width="52" height="8" fill="#efece1"/>
+      </g>
+      <text x="600" y="540" font-family="Georgia, serif" font-size="68" fill="#3f4825" text-anchor="middle">My Bible Life</text>
+      <text x="600" y="590" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#8a9466" text-anchor="middle" letter-spacing="4">Article Workflow</text>
+    </svg>
+  </template>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="atoms.jsx"></script>
+  <script type="text/babel" src="workflow-diagram.jsx"></script>
+  <script type="text/babel" src="step1-prompt.jsx"></script>
+  <script type="text/babel" src="step2-outputs.jsx"></script>
+  <script type="text/babel" src="step3-handoff.jsx"></script>
+  <script type="text/babel" src="step4-compose.jsx"></script>
+  <script type="text/babel" src="step5-publish.jsx"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { DesignCanvas, DCSection, DCArtboard } = window;
+
+    function App() {
+      return (
+        <DesignCanvas>
+          <DCSection id="overview" title="Workflow Overview" subtitle="The full five-step flow on one canvas — the master diagram you can hand to anyone.">
+            <DCArtboard id="diagram" label="Workflow Diagram" width={1640} height={920}>
+              <WorkflowDiagram />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="screens" title="Key Screens" subtitle="What each step looks like in the product. All four screens use the search.mybiblelife.org visual language.">
+            <DCArtboard id="step1" label="01 · Prompt the AI" width={820} height={1180}>
+              <Step1Prompt />
+            </DCArtboard>
+            <DCArtboard id="step2" label="02 · AI Outputs" width={1280} height={820}>
+              <Step2Outputs />
+            </DCArtboard>
+            <DCArtboard id="step3" label="03 · Hand off to repository" width={1280} height={820}>
+              <Step3Handoff />
+            </DCArtboard>
+            <DCArtboard id="step4" label="04 · Compose" width={1280} height={900}>
+              <Step4Compose />
+            </DCArtboard>
+            <DCArtboard id="step5" label="05 · Publish" width={1280} height={820}>
+              <Step5Publish />
+            </DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

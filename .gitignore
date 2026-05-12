@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# environment variables (contains your API key — never commit this)
+.env
+
+# Claude Code internals
+.claude/
+
+# design tool state
+.design-canvas.state.json
+
+# OS
+.DS_Store
+Thumbs.db
